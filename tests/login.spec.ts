@@ -6,5 +6,5 @@ await page.goto('/');
   await page.getByTestId('login-button').click();
 
   await expect(page).toHaveURL(/inventory\.html/);
-  await expect(page.getByTestId('title')).toHaveText('Productx');
+  await expect(page.getByTestId('title')).toHaveText('Products');
 })
