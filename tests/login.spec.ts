@@ -9,7 +9,7 @@ test.describe('login', () => {
     await login.goto();
     await login.login('standard_user', 'secret_sauce');
     await expect(page).toHaveURL(/inventory\.html/);
-    await expect(inventory.title).toHaveText('Productz');
+    await expect(inventory.title).toHaveText('Products');
   });
 
   test('locked out user sees an error', async ({ page }) => {
