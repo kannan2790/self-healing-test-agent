@@ -1,3 +1,4 @@
+import os
 import uuid
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -162,4 +163,5 @@ def checkout_complete():
 
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=True)
+    # Debug mode (auto-reload on save) only on your PC; off when Playwright or CI starts the app.
+    app.run(port=5000, debug=os.environ.get("APP_DEBUG", "1") == "1")
