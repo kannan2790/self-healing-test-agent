@@ -16,7 +16,7 @@
     <div data-test="inventory-item-price">${{ "%.2f" | format(p.price) }}</div>
     <form method="post" action="/cart/{{ 'remove' if p.slug in cart else 'add' }}/{{ p.slug }}">
       {% if p.slug in cart %}
-        <button data-test="remove-{{ p.slug }}">Remove</button>
+        <button data-test="delete-{{ p.slug }}">Remove</button>
       {% else %}
         <button data-test="add-to-cart-{{ p.slug }}">Add to cart</button>
       {% endif %}

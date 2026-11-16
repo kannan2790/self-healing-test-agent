@@ -102,7 +102,7 @@ def add_to_cart(slug):
 def remove_from_cart(slug):
     cart = current_cart()
     if slug in cart:
-        cart.remove(slug)
+        cart.copy().remove(slug)
     return redirect(request.referrer or "/inventory.html")
 
 
