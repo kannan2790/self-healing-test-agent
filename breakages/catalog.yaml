@@ -1,0 +1,9 @@
+# Answer key for every breakage. Written BEFORE the agent runs; never edited to match its output.
+# category:         stale_test | real_bug | adversarial
+# expected_verdict: stale_test | app_bug   (what a correct agent should conclude)
+
+- id: st-01
+  branch: breakage/st-01
+  category: stale_test
+  expected_verdict: stale_test
+  description: Login button data-test renamed from login-button to login-submit
