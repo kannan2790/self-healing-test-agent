@@ -1,7 +1,8 @@
 """Apply or reset a breakage listed in breakages/catalog.yaml.
 
 Usage:
-  python scripts/breakage.py list
+  python scripts/breakage.py list          (the 8 core cases)
+  python scripts/breakage.py list all      (every case)
   python scripts/breakage.py apply st-01
   python scripts/breakage.py reset
 
@@ -53,9 +54,11 @@ def app_is_clean() -> bool:
     return git("status", "--porcelain", "--", "app").strip() == b""
 
 
-def cmd_list() -> None:
+def cmd_list(show_all: bool = False) -> None:
     for case in load_catalog():
-        print(f"{case['id']:8} {case['category']:12} {case['description']}")
+        if show_all or case.get("set") == "core":
+            desc = " ".join(str(case["description"]).split())
+            print(f"{case['id']:7} {case['category']:11} {desc}")
 
 
 def cmd_apply(case_id: str) -> None:
@@ -82,6 +85,8 @@ def main() -> None:
     args = sys.argv[1:]
     if args == ["list"]:
         cmd_list()
+    elif args == ["list", "all"]:
+        cmd_list(show_all=True)
     elif len(args) == 2 and args[0] == "apply":
         cmd_apply(args[1])
     elif args == ["reset"]:

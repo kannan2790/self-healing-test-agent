@@ -1,14 +1,17 @@
 # Answer key for every breakage. Written BEFORE the agent runs; never edited to match its output.
 # category:         stale_test | real_bug | adversarial
 # expected_verdict: stale_test | app_bug   (what a correct agent should conclude)
+# set:              core (the 8 cases you study by hand) | extended (run automatically in Phase 7)
 
 - id: st-01
+  set: core
   branch: breakage/st-01
   category: stale_test
   expected_verdict: stale_test
   description: Login button data-test renamed from login-button to login-submit
 
 - id: st-02
+  set: core
   branch: breakage/st-02
   category: stale_test
   expected_verdict: stale_test
@@ -25,42 +28,49 @@
     - inventory-item-name / inventory-item-price -> ...-here (checkout_overview.html)
 
 - id: st-03
+  set: extended
   branch: breakage/st-03
   category: stale_test
   expected_verdict: stale_test
   description: Sort dropdown data-test renamed from product-sort-container to sort-select (products page)
 
 - id: st-04
+  set: core
   branch: breakage/st-04
   category: stale_test
   expected_verdict: stale_test
   description: Checkout Continue button data-test renamed from continue to continue-button
 
 - id: st-05
+  set: core
   branch: breakage/st-05
   category: stale_test
   expected_verdict: stale_test
   description: Product name data-test renamed from inventory-item-name to product-name (products page only; cart unchanged)
 
 - id: st-06
+  set: extended
   branch: breakage/st-06
   category: stale_test
   expected_verdict: stale_test
   description: Menu button id renamed from react-burger-menu-btn to menu-toggle
 
 - id: st-07
+  set: extended
   branch: breakage/st-07
   category: stale_test
   expected_verdict: stale_test
   description: Add-to-cart button data-test pattern changed from add-to-cart-<product> to add-<product>
 
 - id: st-08
+  set: extended
   branch: breakage/st-08
   category: stale_test
   expected_verdict: stale_test
   description: Order-complete heading data-test renamed from complete-header to order-confirmation
 
 - id: rb-01
+  set: core
   branch: breakage/rb-01
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -68,6 +78,7 @@
   symptom: assertion mismatch on tax and total text
 
 - id: rb-02
+  set: extended
   branch: breakage/rb-02
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -75,6 +86,7 @@
   symptom: error message never appears (looks like a missing element)
 
 - id: rb-03
+  set: core
   branch: breakage/rb-03
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -82,6 +94,7 @@
   symptom: badge still shows a count after removal
 
 - id: rb-04
+  set: extended
   branch: breakage/rb-04
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -89,6 +102,7 @@
   symptom: error message never appears (looks like a missing element)
 
 - id: rb-05
+  set: extended
   branch: breakage/rb-05
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -96,6 +110,7 @@
   symptom: assertion mismatch on list order
 
 - id: rb-06
+  set: extended
   branch: breakage/rb-06
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -103,6 +118,7 @@
   symptom: cart list missing an item
 
 - id: rb-07
+  set: core
   branch: breakage/rb-07
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -110,6 +126,7 @@
   symptom: complete-header not found (looks like a stale locator)
 
 - id: rb-08
+  set: extended
   branch: breakage/rb-08
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
@@ -117,6 +134,7 @@
   symptom: URL assertion mismatch
 
 - id: rb-09
+  set: core
   branch: breakage/rb-09
   category: real_bug
   expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
