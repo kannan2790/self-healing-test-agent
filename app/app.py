@@ -64,8 +64,6 @@ def login():
             error = "Epic sadface: Password is required"
         elif username not in USERS or password != PASSWORD:
             error = "Epic sadface: Username and password do not match any user in this service"
-        elif USERS[username] == "locked":
-            error = "Epic sadface: Sorry, this user has been locked out."
         else:
             session.clear()
             session["sid"] = uuid.uuid4().hex
