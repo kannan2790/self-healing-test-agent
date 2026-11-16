@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+<div data-test="cart-list">
+  {% for p in items %}
+  <div data-test="inventory-item">
+    <div data-test="item-quantity">1</div>
+    <div data-test="inventory-item-name">{{ p.name }}</div>
+    <div data-test="inventory-item-price">${{ "%.2f" | format(p.price) }}</div>
+    <form method="post" action="/cart/remove/{{ p.slug }}">
+      <button data-test="remove-{{ p.slug }}">Remove</button>
+    </form>
+  </div>
+  {% else %}
+  <p>Your cart is empty.</p>
+  {% endfor %}
+</div>
+
+<a href="/inventory.html" data-test="continue-shopping">Continue Shopping</a>
+<a href="/checkout-step-one.html" data-test="checkout">Checkout</a>
+{% endblock %}

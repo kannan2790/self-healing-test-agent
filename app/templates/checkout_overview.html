@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Checkout: Overview{% endblock %}
+
+{% block content %}
+<div data-test="cart-list">
+  {% for p in items %}
+  <div data-test="inventory-item">
+    <div data-test="item-quantity">1</div>
+    <div data-test="inventory-item-name">{{ p.name }}</div>
+    <div data-test="inventory-item-price">${{ "%.2f" | format(p.price) }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div data-test="payment-info-value">SauceCard #31337</div>
+<div data-test="shipping-info-value">Free Pony Express Delivery!</div>
+<div data-test="subtotal-label">Item total: ${{ subtotal }}</div>
+<div data-test="tax-label">Tax: ${{ tax }}</div>
+<div data-test="total-label">Total: ${{ total }}</div>
+
+<a href="/inventory.html" data-test="cancel">Cancel</a>
+<form method="post" action="/checkout/finish">
+  <button data-test="finish">Finish</button>
+</form>
+{% endblock %}

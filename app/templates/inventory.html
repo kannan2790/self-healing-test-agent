@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<select id="sort" data-test="product-sort-container">
+  <option value="az">Name (A to Z)</option>
+  <option value="za">Name (Z to A)</option>
+  <option value="lohi">Price (low to high)</option>
+  <option value="hilo">Price (high to low)</option>
+</select>
+
+<div id="inventory-list">
+  {% for p in products %}
+  <div data-test="inventory-item" data-name="{{ p.name }}" data-price="{{ p.price }}">
+    <div data-test="inventory-item-name">{{ p.name }}</div>
+        <div data-test="inventory-item-price">${{ "%.2f" | format(p.price) }}</div>
+    <form method="post" action="/cart/{{ 'remove' if p.slug in cart else 'add' }}/{{ p.slug }}">
+      {% if p.slug in cart %}
+        <button data-test="remove-{{ p.slug }}">Remove</button>
+      {% else %}
+        <button data-test="add-to-cart-{{ p.slug }}">Add to cart</button>
+      {% endif %}
+    </form>
+  </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById('sort').addEventListener('change', (e) => {
+    const list = document.getElementById('inventory-list');
+    const byName = (a, b) => (a.dataset.name < b.dataset.name ? -1 : 1);
+    const compare = {
+      az: byName,
+      za: (a, b) => byName(b, a),
+      lohi: (a, b) => a.dataset.price - b.dataset.price,
+      hilo: (a, b) => b.dataset.price - a.dataset.price,
+    }[e.target.value];
+    [...list.children].sort(compare).forEach((el) => list.appendChild(el));
+  });
+</script>
+{% endblock %}

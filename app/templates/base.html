@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Swag Shop</title></head>
+<body>
+  <header>
+    <button id="react-burger-menu-btn" type="button"
+            onclick="document.getElementById('menu').hidden = false">Open Menu</button>
+    <nav id="menu" hidden>
+      <a href="/logout" data-test="logout-sidebar-link">Logout</a>
+    </nav>
+    <a href="/cart.html" data-test="shopping-cart-link">Cart
+      <span data-test="shopping-cart-badge" {% if not cart_count %}hidden{% endif %}>{{ cart_count }}</span>
+    </a>
+    <span data-test="title">{% block title %}{% endblock %}</span>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
