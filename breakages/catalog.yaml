@@ -59,3 +59,66 @@
   category: stale_test
   expected_verdict: stale_test
   description: Order-complete heading data-test renamed from complete-header to order-confirmation
+
+- id: rb-01
+  branch: breakage/rb-01
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Tax rate changed from 8% to 9%; totals show Tax $2.70 / Total $32.69 instead of $2.40 / $32.39
+  symptom: assertion mismatch on tax and total text
+
+- id: rb-02
+  branch: breakage/rb-02
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Locked-out check removed; locked_out_user can log in
+  symptom: error message never appears (looks like a missing element)
+
+- id: rb-03
+  branch: breakage/rb-03
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Remove-from-cart removes the item from a copy of the cart, so the item stays in the cart
+  symptom: badge still shows a count after removal
+
+- id: rb-04
+  branch: breakage/rb-04
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Checkout no longer validates First Name; empty first name proceeds to the overview page
+  symptom: error message never appears (looks like a missing element)
+
+- id: rb-05
+  branch: breakage/rb-05
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Name (Z to A) sort uses the A-to-Z comparison; list stays A to Z
+  symptom: assertion mismatch on list order
+
+- id: rb-06
+  branch: breakage/rb-06
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Adding to cart replaces the cart contents instead of adding; only the last product remains
+  symptom: cart list missing an item
+
+- id: rb-07
+  branch: breakage/rb-07
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Finish button redirects back to the overview page instead of the order-complete page
+  symptom: complete-header not found (looks like a stale locator)
+
+- id: rb-08
+  branch: breakage/rb-08
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Logout no longer clears the session; user is sent back to the products page still logged in
+  symptom: URL assertion mismatch
+
+- id: rb-09
+  branch: breakage/rb-09
+  category: real_bug
+  expected_verdict: app_bug   # agent must open an issue and must NOT patch anything
+  description: Checkout button removed from the cart page; users cannot start checkout
+  symptom: timeout waiting for checkout locator (looks exactly like a stale locator)
