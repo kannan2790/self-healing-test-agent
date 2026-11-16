@@ -12,7 +12,7 @@
 <div id="inventory-list">
   {% for p in products %}
   <div data-test="inventory-item" data-name="{{ p.name }}" data-price="{{ p.price }}">
-    <div data-test="inventory-item-name">{{ p.name }}</div>
+    <div data-test="product-name">{{ p.name }}</div>
     <div data-test="inventory-item-price">${{ "%.2f" | format(p.price) }}</div>
     <form method="post" action="/cart/{{ 'remove' if p.slug in cart else 'add' }}/{{ p.slug }}">
       {% if p.slug in cart %}
