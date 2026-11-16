@@ -3,7 +3,7 @@
 
 {% block content %}
 <form method="post" action="/checkout-step-one.html">
-  <input type="text" name="firstName" placeholder="First Name" data-test="firstName" value="{{ form.get('firstName', '') }}">
+  <input type="text" name="firstName" placeholder="First Name" data-test="new-firstName" value="{{ form.get('firstName', '') }}">
   <input type="text" name="lastName" placeholder="Last Name" data-test="lastName" value="{{ form.get('lastName', '') }}">
   <input type="text" name="postalCode" placeholder="Zip/Postal Code" data-test="postalCode" value="{{ form.get('postalCode', '') }}">
   {% if error %}

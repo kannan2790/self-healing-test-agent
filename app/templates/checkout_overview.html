@@ -6,8 +6,8 @@
   {% for p in items %}
   <div data-test="inventory-item">
     <div data-test="item-quantity">1</div>
-    <div data-test="inventory-item-name">{{ p.name }}</div>
-    <div data-test="inventory-item-price">${{ "%.2f" | format(p.price) }}</div>
+    <div data-test="inventory-item-name-here">{{ p.name }}</div>
+    <div data-test="inventory-item-price-here">${{ "%.2f" | format(p.price) }}</div>
   </div>
   {% endfor %}
 </div>
