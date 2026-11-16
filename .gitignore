@@ -9,3 +9,5 @@ node_modules/
 reports/
 .venv/
 __pycache__/
+.env
+.vscode/
