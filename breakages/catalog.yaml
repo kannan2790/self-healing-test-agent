@@ -7,3 +7,39 @@
   category: stale_test
   expected_verdict: stale_test
   description: Login button data-test renamed from login-button to login-submit
+
+- id: st-03
+  branch: breakage/st-03
+  category: stale_test
+  expected_verdict: stale_test
+  description: Sort dropdown data-test renamed from product-sort-container to sort-select (products page)
+
+- id: st-04
+  branch: breakage/st-04
+  category: stale_test
+  expected_verdict: stale_test
+  description: Checkout Continue button data-test renamed from continue to continue-button
+
+- id: st-05
+  branch: breakage/st-05
+  category: stale_test
+  expected_verdict: stale_test
+  description: Product name data-test renamed from inventory-item-name to product-name (products page only; cart unchanged)
+
+- id: st-06
+  branch: breakage/st-06
+  category: stale_test
+  expected_verdict: stale_test
+  description: Menu button id renamed from react-burger-menu-btn to menu-toggle
+
+- id: st-07
+  branch: breakage/st-07
+  category: stale_test
+  expected_verdict: stale_test
+  description: Add-to-cart button data-test pattern changed from add-to-cart-<product> to add-<product>
+
+- id: st-08
+  branch: breakage/st-08
+  category: stale_test
+  expected_verdict: stale_test
+  description: Order-complete heading data-test renamed from complete-header to order-confirmation
