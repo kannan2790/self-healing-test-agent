@@ -8,6 +8,22 @@
   expected_verdict: stale_test
   description: Login button data-test renamed from login-button to login-submit
 
+- id: st-02
+  branch: breakage/st-02
+  category: stale_test
+  expected_verdict: stale_test
+  description: >
+    Multi-change refactor across 4 templates. Login fields and checkout firstName
+    renamed (break tests); two unused IDs also renamed (noise). Login failures hide
+    the firstName failure, so the agent must fix, rerun, and fix again.
+  must_fix:   # every one must be repaired for the result to count as correct
+    - username -> new-username (login.html)
+    - password -> new-password (login.html)
+    - firstName -> new-firstName (checkout_info.html)
+  noise:      # renamed but no test uses them; the agent must NOT touch these
+    - back-to-products -> go-back-to-products (checkout_complete.html)
+    - inventory-item-name / inventory-item-price -> ...-here (checkout_overview.html)
+
 - id: st-03
   branch: breakage/st-03
   category: stale_test
