@@ -121,9 +121,7 @@ def checkout_info():
         return redirect("/")
     error = None
     if request.method == "POST":
-        if not request.form.get("firstName"):
-            error = "Error: First Name is required"
-        elif not request.form.get("lastName"):
+        if not request.form.get("lastName"):
             error = "Error: Last Name is required"
         elif not request.form.get("postalCode"):
             error = "Error: Postal Code is required"
