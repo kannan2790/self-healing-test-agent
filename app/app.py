@@ -76,9 +76,7 @@ def login():
 
 @app.route("/logout")
 def logout():
-    CARTS.pop(session.get("sid"), None)
-    session.clear()
-    return redirect("/")
+    return redirect("/inventory.html")
 
 
 # ---------- Products and cart ----------
