@@ -94,7 +94,7 @@ def inventory():
 def add_to_cart(slug):
     cart = current_cart()
     if logged_in() and slug in PRODUCTS_BY_SLUG and slug not in cart:
-        cart.append(slug)
+        cart[:] = [slug]
     return redirect(request.referrer or "/inventory.html")
 
 
