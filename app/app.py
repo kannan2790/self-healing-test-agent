@@ -152,7 +152,7 @@ def checkout_overview():
 @app.post("/checkout/finish")
 def checkout_finish():
     current_cart().clear()
-    return redirect("/checkout-complete.html")
+    return redirect("/checkout-step-two.html")
 
 
 @app.route("/checkout-complete.html")
