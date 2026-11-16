@@ -18,7 +18,7 @@
       {% if p.slug in cart %}
         <button data-test="remove-{{ p.slug }}">Remove</button>
       {% else %}
-        <button data-test="add-to-cart-{{ p.slug }}">Add to cart</button>
+        <button data-test="add-{{ p.slug }}">Add to cart</button>
       {% endif %}
     </form>
   </div>
