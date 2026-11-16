@@ -9,7 +9,7 @@ app.secret_key = "dev-only-not-secret"
 
 PASSWORD = "secret_sauce"
 USERS = {"standard_user": "ok", "locked_out_user": "locked"}
-TAX_RATE = Decimal("0.08")
+TAX_RATE = Decimal("0.09")
 
 PRODUCTS = [
     {"slug": "sauce-labs-backpack", "name": "Sauce Labs Backpack", "price": 29.99},
