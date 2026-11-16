@@ -33,7 +33,7 @@
     const byName = (a, b) => (a.dataset.name < b.dataset.name ? -1 : 1);
     const compare = {
       az: byName,
-      za: (a, b) => byName(b, a),
+      za: byName,
       lohi: (a, b) => a.dataset.price - b.dataset.price,
       hilo: (a, b) => b.dataset.price - a.dataset.price,
     }[e.target.value];
